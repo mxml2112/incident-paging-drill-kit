@@ -1,0 +1,24 @@
+Severity classification: INC-0001
+=================================
+
+Proposed severity: P1
+Why:               P1 proposed: A function is unavailable for one whole customer in production and there is no workaround.
+
+Criteria matched
+----------------
+
+- P1-one-customer-blocked (P1): A function is unavailable for one whole customer in production and there is no workaround.
+
+Facts used
+----------
+
+Fact                  Value
+--------------------  ------------
+environment           production
+scope                 one_customer
+impact                unavailable
+workaround            no
+data_risk             none
+safety_or_regulatory  no
+
+This is a proposal. A human declares the severity.

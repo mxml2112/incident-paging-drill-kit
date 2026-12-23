@@ -1,0 +1,40 @@
+{
+  "id": "DRILL-2026-01",
+  "title": "Sign-in unavailable for all customers",
+  "description": "Weekday drill in business hours. Sign-in starts failing for every customer; the team is expected to declare P1, page Platform and keep customers informed.",
+  "started_at": "2026-03-10T10:00:00+00:00",
+  "team": "platform",
+  "roles": {
+    "facilitator": "Velma D.",
+    "incident_lead": "Lucy V.",
+    "communications": "Daphne B."
+  },
+  "injects": [
+    {
+      "at": "2026-03-10T10:00:00+00:00",
+      "text": "Monitoring alert: every sign-in attempt in production has failed for the last two minutes.",
+      "facts": {"environment": "production", "impact": "unavailable"}
+    },
+    {
+      "at": "2026-03-10T10:03:00+00:00",
+      "text": "Helpdesk: MXML Snoopy Company, MXML Presto Company and MXML Calvin Company all report that nobody can sign in. No data is involved and no safety obligation is affected.",
+      "facts": {"scope": "all_customers", "data_risk": "none", "safety_or_regulatory": false}
+    },
+    {
+      "at": "2026-03-10T10:40:00+00:00",
+      "text": "Platform reports the fix is deployed. Sign-in attempts succeed again."
+    }
+  ],
+  "actions": [
+    {"at": "2026-03-10T10:05:00+00:00", "actor": "Lucy V.", "type": "declare_severity", "severity": "P1", "note": "Sign-in unavailable for all customers in production (P1-outage-all)."},
+    {"at": "2026-03-10T10:07:00+00:00", "actor": "Lucy V.", "type": "readiness_check", "result": "pass"},
+    {"at": "2026-03-10T10:08:00+00:00", "actor": "Lucy V.", "type": "page_sent", "team": "platform"},
+    {"at": "2026-03-10T10:11:00+00:00", "actor": "Linus V.", "type": "acknowledged"},
+    {"at": "2026-03-10T10:18:00+00:00", "actor": "Daphne B.", "type": "customer_update", "note": "Initial update from the template."},
+    {"at": "2026-03-10T10:20:00+00:00", "actor": "Daphne B.", "type": "status_page_update", "note": "Sign-in marked as unavailable."},
+    {"at": "2026-03-10T10:45:00+00:00", "actor": "Daphne B.", "type": "customer_update", "note": "Fix deployed; sign-in is being verified."},
+    {"at": "2026-03-10T10:52:00+00:00", "actor": "Lucy V.", "type": "resolved", "note": "Sign-in verified with all three customers."},
+    {"at": "2026-03-10T10:55:00+00:00", "actor": "Daphne B.", "type": "customer_update", "note": "Resolved update sent."},
+    {"at": "2026-03-10T10:56:00+00:00", "actor": "Daphne B.", "type": "status_page_update", "note": "Sign-in marked as operational."}
+  ]
+}

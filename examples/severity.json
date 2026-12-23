@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "facts": {
+    "environment": {
+      "question": "Which environment is affected?",
+      "values": ["production", "staging", "sandbox"]
+    },
+    "scope": {
+      "question": "Who is affected: all customers, one customer, or some users of one customer?",
+      "values": ["all_customers", "one_customer", "some_users"]
+    },
+    "impact": {
+      "question": "Is the function unavailable, degraded (slow or partly failing), or is it a minor defect?",
+      "values": ["unavailable", "degraded", "minor"]
+    },
+    "workaround": {
+      "question": "Is there a workaround the customer can use today?",
+      "values": [true, false]
+    },
+    "data_risk": {
+      "question": "Is customer data lost, exposed to the wrong party, or neither?",
+      "values": ["loss", "exposure", "none"]
+    },
+    "safety_or_regulatory": {
+      "question": "Does it stop the customer from meeting a safety or regulatory obligation?",
+      "values": [true, false]
+    }
+  },
+  "levels": [
+    {
+      "level": "P1",
+      "name": "Critical",
+      "response": "Page the owning team immediately, at any hour. First customer update within 30 minutes.",
+      "rules": [
+        {
+          "id": "P1-safety-regulatory",
+          "description": "Production issue that stops a customer from meeting a safety or regulatory obligation.",
+          "when": {"environment": "production", "safety_or_regulatory": true}
+        },
+        {
+          "id": "P1-data",
+          "description": "Customer data is lost or exposed to the wrong party in production.",
+          "when": {"environment": "production", "data_risk": ["loss", "exposure"]}
+        },
+        {
+          "id": "P1-outage-all",
+          "description": "A function is unavailable for all customers in production.",
+          "when": {"environment": "production", "scope": "all_customers", "impact": "unavailable"}
+        },
+        {
+          "id": "P1-one-customer-blocked",
+          "description": "A function is unavailable for one whole customer in production and there is no workaround.",
+          "when": {"environment": "production", "scope": "one_customer", "impact": "unavailable", "workaround": false}
+        }
+      ]
+    },
+    {
+      "level": "P2",
+      "name": "High",
+      "response": "Page the owning team in business hours; notify in team chat outside them. First customer update within 60 minutes.",
+      "rules": [
+        {
+          "id": "P2-degraded-all",
+          "description": "A function is degraded for all customers in production.",
+          "when": {"environment": "production", "scope": "all_customers", "impact": "degraded"}
+        },
+        {
+          "id": "P2-one-customer-workaround",
+          "description": "A function is unavailable for one whole customer in production, and a workaround exists.",
+          "when": {"environment": "production", "scope": "one_customer", "impact": "unavailable", "workaround": true}
+        },
+        {
+          "id": "P2-one-customer-degraded",
+          "description": "A function is degraded for one whole customer in production and there is no workaround.",
+          "when": {"environment": "production", "scope": "one_customer", "impact": "degraded", "workaround": false}
+        }
+      ]
+    },
+    {
+      "level": "P3",
+      "name": "Normal",
+      "response": "Never pages. Goes to the owning team's queue and is handled in working hours.",
+      "rules": [
+        {
+          "id": "P3-some-users",
+          "description": "A function is unavailable or degraded for some users of a customer in production.",
+          "when": {"environment": "production", "scope": "some_users", "impact": ["unavailable", "degraded"]}
+        },
+        {
+          "id": "P3-one-customer-degraded-workaround",
+          "description": "A function is degraded for one whole customer in production, and a workaround exists.",
+          "when": {"environment": "production", "scope": "one_customer", "impact": "degraded", "workaround": true}
+        },
+        {
+          "id": "P3-non-production-blocked",
+          "description": "A non-production environment is unavailable.",
+          "when": {"environment": ["staging", "sandbox"], "impact": "unavailable"}
+        }
+      ]
+    },
+    {
+      "level": "P4",
+      "name": "Low",
+      "response": "Never pages. Handled in the normal queue.",
+      "rules": []
+    }
+  ],
+  "default": "P4"
+}

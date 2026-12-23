@@ -1,0 +1,316 @@
+{
+  "id": "DRILL-2026-02",
+  "title": "Order submissions rejected for MXML Presto Company",
+  "description": "Saturday evening drill. One customer cannot submit orders through the API and, as it turns out, has no manual alternative. The owning team is Integrations, which works five hours behind the support desk.",
+  "started_at": "2026-03-14T21:40:00+00:00",
+  "team": "integrations",
+  "severity": "P1",
+  "criteria_proposal": "P1",
+  "roles": {
+    "facilitator": "Velma D.",
+    "incident_lead": "Lucy V.",
+    "communications": "Lucy V."
+  },
+  "metrics": [
+    {
+      "key": "declare",
+      "label": "Time to declare severity",
+      "minutes": 9,
+      "target_minutes": 10,
+      "status": "met",
+      "from_minutes": 0,
+      "detail": "from the first inject to the first declaration"
+    },
+    {
+      "key": "page",
+      "label": "Time to page the owning team",
+      "minutes": 31,
+      "target_minutes": 15,
+      "status": "missed",
+      "from_minutes": 0,
+      "detail": "from the first inject to the page that reached the owning team"
+    },
+    {
+      "key": "acknowledge",
+      "label": "Time to acknowledge",
+      "minutes": 8,
+      "target_minutes": 5,
+      "status": "missed",
+      "from_minutes": 31,
+      "detail": "from that page to the acknowledgement"
+    },
+    {
+      "key": "first_update",
+      "label": "Time to first customer update",
+      "minutes": 47,
+      "target_minutes": 30,
+      "status": "missed",
+      "from_minutes": 0,
+      "detail": "from the first inject to the first customer update"
+    },
+    {
+      "key": "cadence",
+      "label": "Longest gap between customer updates",
+      "minutes": 41,
+      "target_minutes": 30,
+      "status": "missed",
+      "from_minutes": 47,
+      "detail": "between consecutive customer updates, up to resolution"
+    },
+    {
+      "key": "status_page",
+      "label": "Time to status page update",
+      "minutes": null,
+      "target_minutes": null,
+      "status": "not recorded",
+      "from_minutes": 0,
+      "detail": "from the first inject to the first status page update"
+    },
+    {
+      "key": "resolve",
+      "label": "Time to resolve",
+      "minutes": 92,
+      "target_minutes": null,
+      "status": "info",
+      "from_minutes": 0,
+      "detail": "from the first inject to resolution; shown for context, not scored"
+    }
+  ],
+  "deviations": [
+    {
+      "code": "severity-below-criteria",
+      "minutes": 9,
+      "message": "Declared P2 at +9 min, but from the facts known at that time the criteria propose P1."
+    },
+    {
+      "code": "page-before-readiness",
+      "minutes": 14,
+      "message": "Page sent to 'platform' at +14 min before the readiness check passed."
+    },
+    {
+      "code": "paged-wrong-team",
+      "minutes": 14,
+      "message": "Paged 'platform' at +14 min; the owning team is 'integrations'."
+    },
+    {
+      "code": "severity-changed-without-note",
+      "minutes": 24,
+      "message": "Severity changed from P2 to P1 at +24 min with no note saying which fact changed."
+    },
+    {
+      "code": "update-gap",
+      "minutes": 88,
+      "message": "No customer update between +47 and +88 min (41 min; the cadence is 30 min)."
+    }
+  ],
+  "timeline": [
+    {
+      "minutes": 0,
+      "at": "2026-03-14T21:40:00+00:00",
+      "kind": "inject",
+      "actor": "Facilitator",
+      "text": "Helpdesk ticket from MXML Presto Company: every order submitted through the API in production is rejected with \"schema version not supported\".",
+      "deviations": []
+    },
+    {
+      "minutes": 6,
+      "at": "2026-03-14T21:46:00+00:00",
+      "kind": "inject",
+      "actor": "Facilitator",
+      "text": "The customer answers the open question: there is no manual order entry for this account, so there is no workaround. No data is lost and no safety obligation is affected.",
+      "deviations": []
+    },
+    {
+      "minutes": 9,
+      "at": "2026-03-14T21:49:00+00:00",
+      "kind": "action",
+      "type": "declare_severity",
+      "actor": "Lucy V.",
+      "text": "Declared P2. Only one customer is affected.",
+      "deviations": [
+        "severity-below-criteria"
+      ]
+    },
+    {
+      "minutes": 14,
+      "at": "2026-03-14T21:54:00+00:00",
+      "kind": "action",
+      "type": "page_sent",
+      "actor": "Lucy V.",
+      "text": "Paged team 'platform'.",
+      "deviations": [
+        "page-before-readiness",
+        "paged-wrong-team"
+      ]
+    },
+    {
+      "minutes": 21,
+      "at": "2026-03-14T22:01:00+00:00",
+      "kind": "action",
+      "type": "note",
+      "actor": "Linus V.",
+      "text": "Platform on-call replies that the application is healthy and the API belongs to Integrations.",
+      "deviations": []
+    },
+    {
+      "minutes": 24,
+      "at": "2026-03-14T22:04:00+00:00",
+      "kind": "action",
+      "type": "declare_severity",
+      "actor": "Lucy V.",
+      "text": "Declared P1.",
+      "deviations": [
+        "severity-changed-without-note"
+      ]
+    },
+    {
+      "minutes": 26,
+      "at": "2026-03-14T22:06:00+00:00",
+      "kind": "action",
+      "type": "readiness_check",
+      "actor": "Lucy V.",
+      "text": "Readiness check: fail. Missing: what has been tried, and evidence.",
+      "deviations": []
+    },
+    {
+      "minutes": 29,
+      "at": "2026-03-14T22:09:00+00:00",
+      "kind": "action",
+      "type": "readiness_check",
+      "actor": "Lucy V.",
+      "text": "Readiness check: pass.",
+      "deviations": []
+    },
+    {
+      "minutes": 31,
+      "at": "2026-03-14T22:11:00+00:00",
+      "kind": "action",
+      "type": "page_sent",
+      "actor": "Lucy V.",
+      "text": "Paged team 'integrations'.",
+      "deviations": []
+    },
+    {
+      "minutes": 31,
+      "at": "2026-03-14T22:11:00+00:00",
+      "kind": "policy",
+      "actor": "Paging policy",
+      "text": "Policy pages the primary (Daphne B.).",
+      "deviations": []
+    },
+    {
+      "minutes": 36,
+      "at": "2026-03-14T22:16:00+00:00",
+      "kind": "policy",
+      "actor": "Paging policy",
+      "text": "Policy pages the secondary (Shaggy R.).",
+      "deviations": []
+    },
+    {
+      "minutes": 39,
+      "at": "2026-03-14T22:19:00+00:00",
+      "kind": "action",
+      "type": "acknowledged",
+      "actor": "Shaggy R.",
+      "text": "Page acknowledged.",
+      "deviations": []
+    },
+    {
+      "minutes": 47,
+      "at": "2026-03-14T22:27:00+00:00",
+      "kind": "action",
+      "type": "customer_update",
+      "actor": "Lucy V.",
+      "text": "Customer update sent. Initial update from the template.",
+      "deviations": []
+    },
+    {
+      "minutes": 70,
+      "at": "2026-03-14T22:50:00+00:00",
+      "kind": "inject",
+      "actor": "Facilitator",
+      "text": "Integrations reports that a configuration rollback is deployed. Test submissions are accepted.",
+      "deviations": []
+    },
+    {
+      "minutes": 88,
+      "at": "2026-03-14T23:08:00+00:00",
+      "kind": "action",
+      "type": "customer_update",
+      "actor": "Lucy V.",
+      "text": "Customer update sent. Rollback deployed; asking the customer to confirm.",
+      "deviations": []
+    },
+    {
+      "minutes": 92,
+      "at": "2026-03-14T23:12:00+00:00",
+      "kind": "action",
+      "type": "resolved",
+      "actor": "Lucy V.",
+      "text": "Incident resolved. Customer confirms orders are accepted.",
+      "deviations": []
+    },
+    {
+      "minutes": 96,
+      "at": "2026-03-14T23:16:00+00:00",
+      "kind": "action",
+      "type": "customer_update",
+      "actor": "Lucy V.",
+      "text": "Customer update sent. Resolved update sent.",
+      "deviations": []
+    }
+  ],
+  "update_minutes": [
+    47,
+    88,
+    96
+  ],
+  "summary": {
+    "targets_met": 1,
+    "targets_total": 5,
+    "deviations": 5,
+    "result": "needs work"
+  },
+  "fixes": [
+    {
+      "finding": "deviation:severity-below-criteria",
+      "because": "The declared severity was lower than the written criteria gave for the facts known at the time.",
+      "fix": "When the criteria and instinct disagree, the criteria win until someone writes down why. With a fact unknown, handle the incident as the higher candidate and ask the open question first."
+    },
+    {
+      "finding": "deviation:severity-changed-without-note",
+      "because": "The severity changed with no note.",
+      "fix": "Make the note mandatory in the severity change step: one line naming the fact that changed."
+    },
+    {
+      "finding": "deviation:page-before-readiness",
+      "because": "A page went out before the readiness check passed.",
+      "fix": "Run 'ready' before every page. The two minutes it takes cost less than a page the on-call engineer cannot act on."
+    },
+    {
+      "finding": "deviation:paged-wrong-team",
+      "because": "The first page went to a team that does not own the service.",
+      "fix": "Put the service-to-team table in the paging runbook and take the team from the readiness check, not from memory."
+    },
+    {
+      "finding": "metric:page",
+      "because": "The owning team was paged late (31 min against a target of 15 min).",
+      "fix": "Rehearse the path from declaration to page: readiness check, then page. Nothing else belongs between them."
+    },
+    {
+      "finding": "metric:acknowledge",
+      "because": "The page was acknowledged late (8 min against a target of 5 min).",
+      "fix": "Review the acknowledgement timeout and the handover with the owning team, and confirm that pages reach a device that wakes the primary."
+    },
+    {
+      "finding": "metric:first_update",
+      "because": "The first customer update was late (47 min against a target of 30 min).",
+      "fix": "Send the initial update from the template as soon as the page is out. It needs no cause, only what is known and when the next update comes."
+    },
+    {
+      "finding": "metric:cadence",
+      "because": "The update cadence was missed (longest gap 41 min against a cadence of 30 min).",
+      "fix": "Name one communications owner at declaration and set a timer for the cadence. An update that says 'no change' still counts."
+    }
+  ]
+}

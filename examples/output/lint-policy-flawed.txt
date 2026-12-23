@@ -1,0 +1,12 @@
+Paging policy lint
+==================
+
+Result: 2 findings, 2 blocking
+
+[ERROR] schedule-gap (teams.platform.rotations.primary)
+    Team 'platform' rotation 'primary' has no one on call: Sat 20:00 to Sun 08:00; Sun 20:00 to Mon 08:00 (UTC+00:00).
+    Fix: Add a shift for the window or extend a neighbouring shift so the boundaries meet.
+
+[ERROR] double-duty (teams)
+    Hobbes W. is on call for 'integrations' and 'platform' at the same time: Fri 05:00 to Mon 05:00 (UTC).
+    Fix: One person cannot answer two pages at once. Move one of the shifts to someone else.

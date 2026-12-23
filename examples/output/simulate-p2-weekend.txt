@@ -1,0 +1,19 @@
+Paging simulation
+=================
+
+Severity:       P2
+Team:           integrations
+Raised at:      Sat 2026-03-14 21:40 UTC+00:00
+Business hours: no
+Decision:       P2 notifies outside business hours and pages when they open, at 2026-03-16 08:00 UTC+00:00.
+
+Offset     Time       Channel  Step       Who        Then
+---------  ---------  -------  ---------  ---------  -----------------------------------------------------------------
++0 min     Sat 21:40  notify   team chat  Daphne B.  no page outside business hours; the team is notified in team chat
++2060 min  Mon 08:00  page     primary    Shaggy R.  waits 5 min for acknowledgement
++2065 min  Mon 08:05  page     secondary  Daphne B.  waits 10 min for acknowledgement
++2075 min  Mon 08:15  page     manager    Velma D.   waits 15 min for acknowledgement
+
+Chain exhausted at Mon 08:30 with no acknowledgement.
+
+Simulation only. Nobody was paged.

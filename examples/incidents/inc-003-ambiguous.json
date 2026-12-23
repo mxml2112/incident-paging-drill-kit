@@ -1,0 +1,25 @@
+{
+  "id": "INC-0003",
+  "title": "Order submissions rejected for MXML Presto Company",
+  "customer": "MXML Presto Company",
+  "customer_contact": "Integration desk <integration.presto@example.com>",
+  "summary": "Every order MXML Presto Company submits through the API is rejected with \"schema version not supported\".",
+  "impact": "The customer cannot submit orders through the API. Whether they can enter orders by hand in the web application is not confirmed yet.",
+  "scope": "One customer, all of their API clients.",
+  "started_at": "2026-03-12T14:32:00+00:00",
+  "detected_at": "2026-03-12T14:40:00+00:00",
+  "evidence": "Twelve rejected submissions between 14:32 and 14:40, all with the same message.",
+  "tried": "Confirmed the customer deployed nothing today. Asked the customer whether manual entry is possible; waiting for the answer.",
+  "owning_team": "integrations",
+  "declared_severity": "P2",
+  "status": "investigating",
+  "incident_lead": "Lucy V.",
+  "facts": {
+    "environment": "production",
+    "scope": "one_customer",
+    "impact": "unavailable",
+    "workaround": null,
+    "data_risk": "none",
+    "safety_or_regulatory": false
+  }
+}

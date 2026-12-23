@@ -1,0 +1,17 @@
+Readiness check: INC-0001
+=========================
+
+Declared severity: P1
+Owning team:       platform
+Result:            READY to page (0 errors, 0 warnings)
+
+Prepared pager text
+-------------------
+
+    [P1] INC-0001 The nightly export job for MXML Snoopy Company fails at the upload step with "destination rejected the file".
+    Impact: The daily export cannot be delivered to the customer's finance system, and there is no manual export.
+    Scope: All users of one customer. No other customer runs this export.
+    Started: 2026-03-10 02:10 UTC+00:00
+    Team: platform
+
+The tool prepares and checks. A human sends the page.

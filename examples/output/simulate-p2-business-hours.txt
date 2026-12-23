@@ -1,0 +1,17 @@
+Paging simulation
+=================
+
+Severity:       P2
+Team:           integrations
+Raised at:      Tue 2026-03-10 09:15 UTC-05:00
+Business hours: yes
+Decision:       P2 pages immediately, because it is inside business hours.
+
+Offset  Time       Channel  Step       Who        Then
+------  ---------  -------  ---------  ---------  ---------------------------------------
++0 min  Tue 09:15  page     primary    Shaggy R.  waits 5 min for acknowledgement
++5 min  Tue 09:20  page     secondary  Daphne B.  acknowledged 7 min after the first page
+
+Acknowledged by Daphne B.; escalation stops.
+
+Simulation only. Nobody was paged.

@@ -1,0 +1,42 @@
+{
+  "id": "DRILL-2026-02",
+  "title": "Order submissions rejected for MXML Presto Company",
+  "description": "Saturday evening drill. One customer cannot submit orders through the API and, as it turns out, has no manual alternative. The owning team is Integrations, which works five hours behind the support desk.",
+  "started_at": "2026-03-14T21:40:00+00:00",
+  "team": "integrations",
+  "roles": {
+    "facilitator": "Velma D.",
+    "incident_lead": "Lucy V.",
+    "communications": "Lucy V."
+  },
+  "injects": [
+    {
+      "at": "2026-03-14T21:40:00+00:00",
+      "text": "Helpdesk ticket from MXML Presto Company: every order submitted through the API in production is rejected with \"schema version not supported\".",
+      "facts": {"environment": "production", "scope": "one_customer", "impact": "unavailable"}
+    },
+    {
+      "at": "2026-03-14T21:46:00+00:00",
+      "text": "The customer answers the open question: there is no manual order entry for this account, so there is no workaround. No data is lost and no safety obligation is affected.",
+      "facts": {"workaround": false, "data_risk": "none", "safety_or_regulatory": false}
+    },
+    {
+      "at": "2026-03-14T22:50:00+00:00",
+      "text": "Integrations reports that a configuration rollback is deployed. Test submissions are accepted."
+    }
+  ],
+  "actions": [
+    {"at": "2026-03-14T21:49:00+00:00", "actor": "Lucy V.", "type": "declare_severity", "severity": "P2", "note": "Only one customer is affected."},
+    {"at": "2026-03-14T21:54:00+00:00", "actor": "Lucy V.", "type": "page_sent", "team": "platform"},
+    {"at": "2026-03-14T22:01:00+00:00", "actor": "Linus V.", "type": "note", "note": "Platform on-call replies that the application is healthy and the API belongs to Integrations."},
+    {"at": "2026-03-14T22:04:00+00:00", "actor": "Lucy V.", "type": "declare_severity", "severity": "P1"},
+    {"at": "2026-03-14T22:06:00+00:00", "actor": "Lucy V.", "type": "readiness_check", "result": "fail", "note": "Missing: what has been tried, and evidence."},
+    {"at": "2026-03-14T22:09:00+00:00", "actor": "Lucy V.", "type": "readiness_check", "result": "pass"},
+    {"at": "2026-03-14T22:11:00+00:00", "actor": "Lucy V.", "type": "page_sent", "team": "integrations"},
+    {"at": "2026-03-14T22:19:00+00:00", "actor": "Shaggy R.", "type": "acknowledged"},
+    {"at": "2026-03-14T22:27:00+00:00", "actor": "Lucy V.", "type": "customer_update", "note": "Initial update from the template."},
+    {"at": "2026-03-14T23:08:00+00:00", "actor": "Lucy V.", "type": "customer_update", "note": "Rollback deployed; asking the customer to confirm."},
+    {"at": "2026-03-14T23:12:00+00:00", "actor": "Lucy V.", "type": "resolved", "note": "Customer confirms orders are accepted."},
+    {"at": "2026-03-14T23:16:00+00:00", "actor": "Lucy V.", "type": "customer_update", "note": "Resolved update sent."}
+  ]
+}

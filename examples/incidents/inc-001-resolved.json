@@ -1,0 +1,28 @@
+{
+  "id": "INC-0001",
+  "title": "Nightly export job fails for MXML Snoopy Company",
+  "customer": "MXML Snoopy Company",
+  "customer_contact": "Operations desk <ops.snoopy@example.com>",
+  "summary": "The nightly export job for MXML Snoopy Company failed at the upload step with \"destination rejected the file\".",
+  "impact": "The daily export could not be delivered for 1 hour 35 minutes. No data was lost; the delayed export was delivered in full.",
+  "scope": "All users of one customer. No other customer runs this export.",
+  "started_at": "2026-03-10T02:10:00+00:00",
+  "detected_at": "2026-03-10T02:25:00+00:00",
+  "resolved_at": "2026-03-10T03:45:00+00:00",
+  "tried": "Re-ran the job twice with the same result. Confirmed the customer changed nothing on their side.",
+  "owning_team": "platform",
+  "declared_severity": "P1",
+  "status": "resolved",
+  "incident_lead": "Lucy V.",
+  "resolution": "The export job was pointed at the current storage credentials and the delayed export was delivered at 03:45.",
+  "root_cause": "The storage credentials were rotated on 9 March and the export job kept a copy of the old ones.",
+  "preventive_actions": "The export job now reads credentials at run time, and credential rotation has a checklist step that runs every scheduled job once.",
+  "facts": {
+    "environment": "production",
+    "scope": "one_customer",
+    "impact": "unavailable",
+    "workaround": false,
+    "data_risk": "none",
+    "safety_or_regulatory": false
+  }
+}

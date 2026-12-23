@@ -1,0 +1,44 @@
+{
+  "id": "INC-0003",
+  "decided": false,
+  "proposed": null,
+  "candidates": [
+    "P1",
+    "P2"
+  ],
+  "handle_as": "P1",
+  "message": "Cannot decide between P1 and P2 until 'workaround' is known.",
+  "matched": [],
+  "pending": [
+    {
+      "id": "P1-one-customer-blocked",
+      "level": "P1",
+      "description": "A function is unavailable for one whole customer in production and there is no workaround.",
+      "needs": [
+        "workaround"
+      ]
+    },
+    {
+      "id": "P2-one-customer-workaround",
+      "level": "P2",
+      "description": "A function is unavailable for one whole customer in production, and a workaround exists.",
+      "needs": [
+        "workaround"
+      ]
+    }
+  ],
+  "unknown_facts": [
+    {
+      "fact": "workaround",
+      "question": "Is there a workaround the customer can use today?"
+    }
+  ],
+  "facts": {
+    "environment": "production",
+    "scope": "one_customer",
+    "impact": "unavailable",
+    "workaround": null,
+    "data_risk": "none",
+    "safety_or_regulatory": false
+  }
+}

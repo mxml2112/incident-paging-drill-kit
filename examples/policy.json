@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "business_hours": {
+    "utc_offset": "+00:00",
+    "days": ["mon", "tue", "wed", "thu", "fri"],
+    "start": "08:00",
+    "end": "18:00"
+  },
+  "severity_rules": {
+    "P1": {"action": "page", "when": "always"},
+    "P2": {"action": "page", "when": "business_hours", "otherwise": "notify"},
+    "P3": {"action": "none"},
+    "P4": {"action": "none"}
+  },
+  "targets": {
+    "P1": {
+      "declare_minutes": 10,
+      "page_minutes": 15,
+      "acknowledge_minutes": 5,
+      "first_update_minutes": 30,
+      "update_cadence_minutes": 30
+    },
+    "P2": {
+      "declare_minutes": 15,
+      "page_minutes": 30,
+      "acknowledge_minutes": 15,
+      "first_update_minutes": 60,
+      "update_cadence_minutes": 60
+    }
+  },
+  "teams": {
+    "platform": {
+      "name": "Platform",
+      "owns": "Sign-in, scheduled jobs, exports, core application",
+      "rotations": {
+        "primary": {
+          "utc_offset": "+00:00",
+          "shifts": [
+            {"days": ["mon", "tue", "wed", "thu", "fri"], "start": "08:00", "end": "20:00", "person": "Linus V."},
+            {"days": ["mon", "tue", "wed", "thu", "fri"], "start": "20:00", "end": "08:00", "person": "Hobbes W."},
+            {"days": ["sat", "sun"], "start": "08:00", "end": "08:00", "person": "Linus V."}
+          ]
+        },
+        "secondary": {
+          "utc_offset": "+00:00",
+          "shifts": [
+            {"days": ["mon", "tue", "wed", "thu", "fri"], "start": "08:00", "end": "20:00", "person": "Hobbes W."},
+            {"days": ["mon", "tue", "wed", "thu", "fri"], "start": "20:00", "end": "08:00", "person": "Linus V."},
+            {"days": ["sat", "sun"], "start": "08:00", "end": "08:00", "person": "Hobbes W."}
+          ]
+        }
+      },
+      "escalation": [
+        {"step": "primary", "rotation": "primary", "ack_timeout_minutes": 5},
+        {"step": "secondary", "rotation": "secondary", "ack_timeout_minutes": 10},
+        {"step": "manager", "person": "Velma D.", "ack_timeout_minutes": 15}
+      ]
+    },
+    "integrations": {
+      "name": "Integrations",
+      "owns": "Public API, order intake, partner connectors",
+      "rotations": {
+        "primary": {
+          "utc_offset": "-05:00",
+          "shifts": [
+            {"days": ["mon", "tue", "wed", "thu"], "start": "00:00", "end": "24:00", "person": "Shaggy R."},
+            {"days": ["fri", "sat", "sun"], "start": "00:00", "end": "24:00", "person": "Daphne B."}
+          ]
+        },
+        "secondary": {
+          "utc_offset": "-05:00",
+          "shifts": [
+            {"days": ["mon", "tue", "wed", "thu"], "start": "00:00", "end": "24:00", "person": "Daphne B."},
+            {"days": ["fri", "sat", "sun"], "start": "00:00", "end": "24:00", "person": "Shaggy R."}
+          ]
+        }
+      },
+      "escalation": [
+        {"step": "primary", "rotation": "primary", "ack_timeout_minutes": 5},
+        {"step": "secondary", "rotation": "secondary", "ack_timeout_minutes": 10},
+        {"step": "manager", "person": "Velma D.", "ack_timeout_minutes": 15}
+      ]
+    }
+  }
+}

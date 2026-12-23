@@ -1,0 +1,26 @@
+{
+  "id": "INC-0002",
+  "title": "Portal problem at MXML Calvin Company",
+  "customer": "MXML Calvin Company",
+  "customer_contact": "",
+  "summary": "URGENT!!! Portal not working for MXML Calvin Company, please fix ASAP",
+  "impact": "They are blocked. Call their supervisor on 555-0142 or write to supervisor.calvin@example.com",
+  "scope": "",
+  "started_at": "2026-03-11 14:05",
+  "detected_at": "11/03/2026 2pm",
+  "steps_to_reproduce": "",
+  "evidence": "",
+  "tried": "",
+  "owning_team": "backend",
+  "declared_severity": "P1",
+  "status": "investigating",
+  "incident_lead": "Lucy V.",
+  "facts": {
+    "environment": "production",
+    "scope": null,
+    "impact": null,
+    "workaround": null,
+    "data_risk": null,
+    "safety_or_regulatory": null
+  }
+}

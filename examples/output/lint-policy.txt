@@ -1,0 +1,6 @@
+Paging policy lint
+==================
+
+Result: clean
+
+No schedule gaps, overlaps, double duty, single-person chains, missing timezones or P1 paths that depend on business hours.

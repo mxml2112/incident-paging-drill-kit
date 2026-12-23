@@ -1,0 +1,31 @@
+Severity classification: INC-0003
+=================================
+
+Proposed severity: undecided
+Why:               Cannot decide between P1 and P2 until 'workaround' is known.
+Until then:        handle as P1, the most severe candidate
+
+Facts still unknown
+-------------------
+
+- workaround: Is there a workaround the customer can use today?
+
+Criteria waiting on those facts
+-------------------------------
+
+- P1-one-customer-blocked (P1): A function is unavailable for one whole customer in production and there is no workaround. Needs: workaround.
+- P2-one-customer-workaround (P2): A function is unavailable for one whole customer in production, and a workaround exists. Needs: workaround.
+
+Facts used
+----------
+
+Fact                  Value
+--------------------  ------------
+environment           production
+scope                 one_customer
+impact                unavailable
+workaround            unknown
+data_risk             none
+safety_or_regulatory  no
+
+This is a proposal. A human declares the severity.

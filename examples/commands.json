@@ -1,0 +1,50 @@
+[
+  {"args": ["classify", "examples/incidents/inc-001-ready.json", "--criteria", "examples/severity.json"],
+   "output": "examples/output/classify-inc-001.txt", "exit": 0},
+  {"args": ["classify", "examples/incidents/inc-003-ambiguous.json", "--criteria", "examples/severity.json"],
+   "output": "examples/output/classify-inc-003-ambiguous.txt", "exit": 1},
+  {"args": ["classify", "examples/incidents/inc-003-ambiguous.json", "--criteria", "examples/severity.json", "--format", "json"],
+   "output": "examples/output/classify-inc-003-ambiguous.json", "exit": 1},
+
+  {"args": ["ready", "examples/incidents/inc-001-ready.json", "--policy", "examples/policy.json"],
+   "output": "examples/output/ready-inc-001.txt", "exit": 0},
+  {"args": ["ready", "examples/incidents/inc-002-not-ready.json", "--policy", "examples/policy.json"],
+   "output": "examples/output/ready-inc-002-not-ready.txt", "exit": 1},
+  {"args": ["ready", "examples/incidents/inc-002-not-ready.json", "--policy", "examples/policy.json", "--format", "markdown"],
+   "output": "examples/output/ready-inc-002-not-ready.md", "exit": 1},
+
+  {"args": ["simulate", "--policy", "examples/policy.json", "--severity", "P1", "--team", "platform", "--at", "2026-03-10T02:30:00+00:00"],
+   "output": "examples/output/simulate-p1-night.txt", "exit": 0},
+  {"args": ["simulate", "--policy", "examples/policy.json", "--severity", "P2", "--team", "integrations", "--at", "2026-03-14T21:40:00+00:00"],
+   "output": "examples/output/simulate-p2-weekend.txt", "exit": 0},
+  {"args": ["simulate", "--policy", "examples/policy.json", "--severity", "P2", "--team", "integrations", "--at", "2026-03-10T09:15:00-05:00", "--ack-after", "7"],
+   "output": "examples/output/simulate-p2-business-hours.txt", "exit": 0},
+
+  {"args": ["lint-policy", "examples/policy-flawed.json"],
+   "output": "examples/output/lint-policy-flawed.txt", "exit": 1},
+  {"args": ["lint-policy", "examples/policy.json"],
+   "output": "examples/output/lint-policy.txt", "exit": 0},
+
+  {"args": ["drill", "examples/drills/drill-clean.json", "--policy", "examples/policy.json", "--criteria", "examples/severity.json", "--format", "markdown"],
+   "output": "examples/output/drill-clean.md", "exit": 0},
+  {"args": ["drill", "examples/drills/drill-clean.json", "--policy", "examples/policy.json", "--criteria", "examples/severity.json", "--format", "html"],
+   "output": "examples/output/drill-clean.html", "exit": 0},
+  {"args": ["drill", "examples/drills/drill-mistakes.json", "--policy", "examples/policy.json", "--criteria", "examples/severity.json", "--format", "markdown"],
+   "output": "examples/output/drill-mistakes.md", "exit": 1},
+  {"args": ["drill", "examples/drills/drill-mistakes.json", "--policy", "examples/policy.json", "--criteria", "examples/severity.json", "--format", "html"],
+   "output": "examples/output/drill-mistakes.html", "exit": 1, "copy_to": "docs/index.html"},
+  {"args": ["drill", "examples/drills/drill-mistakes.json", "--policy", "examples/policy.json", "--criteria", "examples/severity.json", "--format", "json"],
+   "output": "examples/output/drill-mistakes.json", "exit": 1},
+
+  {"args": ["render-update", "examples/incidents/inc-001-ready.json", "--stage", "initial"],
+   "output": "examples/output/update-customer-initial.md", "exit": 0},
+  {"args": ["render-update", "examples/incidents/inc-001-ready.json", "--stage", "initial", "--audience", "internal"],
+   "output": "examples/output/update-internal-initial.md", "exit": 0},
+  {"args": ["render-update", "examples/incidents/inc-001-ready.json", "--stage", "ongoing"],
+   "output": "examples/output/update-customer-ongoing.md", "exit": 0},
+  {"args": ["render-update", "examples/incidents/inc-001-resolved.json", "--stage", "resolved"],
+   "output": "examples/output/update-customer-resolved.md", "exit": 0},
+
+  {"args": ["criteria-doc", "examples/severity.json"],
+   "output": "runbook/SEVERITY_CRITERIA.md", "exit": 0}
+]

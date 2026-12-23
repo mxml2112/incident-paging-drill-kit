@@ -1,0 +1,18 @@
+Paging simulation
+=================
+
+Severity:       P1
+Team:           platform
+Raised at:      Tue 2026-03-10 02:30 UTC+00:00
+Business hours: no
+Decision:       P1 pages immediately, at any hour.
+
+Offset   Time       Channel  Step       Who        Then
+-------  ---------  -------  ---------  ---------  --------------------------------
++0 min   Tue 02:30  page     primary    Hobbes W.  waits 5 min for acknowledgement
++5 min   Tue 02:35  page     secondary  Linus V.   waits 10 min for acknowledgement
++15 min  Tue 02:45  page     manager    Velma D.   waits 15 min for acknowledgement
+
+Chain exhausted at Tue 03:00 with no acknowledgement.
+
+Simulation only. Nobody was paged.
