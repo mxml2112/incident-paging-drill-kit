@@ -130,6 +130,28 @@ class Inputs(unittest.TestCase):
         with self.assertRaises(InputError):
             severity.classify(broken, BASE)
 
+    def test_criteria_of_the_wrong_shape_are_rejected(self):
+        cases = {
+            "level is text": lambda c: c["levels"].__setitem__(0, "P1"),
+            "rules is an object": lambda c: c["levels"][0].update(rules={"a": 1}),
+            "rule is text": lambda c: c["levels"][0]["rules"].__setitem__(0, "x"),
+        }
+        for name, damage in cases.items():
+            with self.subTest(name=name):
+                broken = copy.deepcopy(CRITERIA)
+                damage(broken)
+                with self.assertRaises(InputError):
+                    severity.classify(broken, BASE)
+
+    def test_facts_no_rule_reads_do_not_slow_the_search_down(self):
+        # 60 unknown yes/no facts would be 2**60 completions if they were all tried.
+        wide = copy.deepcopy(CRITERIA)
+        wide["facts"].update({f"extra_{n}": {"question": "?", "values": [True, False]} for n in range(60)})
+        result = severity.classify(wide, {})
+        plain = severity.classify(CRITERIA, {})
+        self.assertEqual(result["candidates"], plain["candidates"])
+        self.assertEqual(result["unknown_facts"], plain["unknown_facts"])
+
     def test_criteria_with_levels_out_of_order_are_rejected(self):
         broken = copy.deepcopy(CRITERIA)
         broken["levels"].reverse()

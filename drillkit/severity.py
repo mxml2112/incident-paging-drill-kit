@@ -29,6 +29,10 @@ def validate_criteria(criteria) -> None:
     for name, spec in facts.items():
         if not isinstance(spec, dict) or not spec.get("values") or not spec.get("question"):
             raise InputError(f"fact '{name}' needs a 'question' and a list of 'values'")
+    for level in criteria["levels"]:
+        rules = level.get("rules", []) if isinstance(level, dict) else None
+        if not isinstance(rules, list) or not all(isinstance(rule, dict) for rule in rules):
+            raise InputError("every level must be an object whose 'rules', if present, is a list of objects")
     levels = [level.get("level") for level in criteria["levels"]]
     if any(level not in SEVERITIES for level in levels) or levels != sorted(set(levels)):
         raise InputError("levels must be unique, ordered from P1 downwards, and within P1-P4")
@@ -101,9 +105,13 @@ def classify(criteria, facts) -> dict:
     """Propose a severity from the known facts. Pure: same input, same output."""
     validate_criteria(criteria)
     known = normalize_facts(criteria, facts)
-    unknown = [name for name, value in known.items() if value is None]
+    # Only facts that some rule reads can change the outcome. Leaving the others
+    # out keeps the search to the facts the criteria actually use: every unknown
+    # fact multiplies the number of completions.
+    read_by_rules = {fact for level in criteria["levels"] for rule in level.get("rules", []) for fact in rule["when"]}
+    unknown = [name for name, value in known.items() if value is None and name in read_by_rules]
 
-    # Evaluate every completion of the unknown facts.
+    # Evaluate every completion of those unknown facts.
     outcomes = {}
     for combo in product(*(criteria["facts"][name]["values"] for name in unknown)):
         outcomes[combo] = _decide(criteria, {**known, **dict(zip(unknown, combo))})
