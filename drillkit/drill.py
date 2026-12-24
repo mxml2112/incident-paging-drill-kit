@@ -22,10 +22,7 @@ ACTION_TYPES = (
     "declare_severity", "readiness_check", "page_sent", "acknowledged",
     "customer_update", "status_page_update", "resolved", "note",
 )
-TARGET_KEYS = (
-    "declare_minutes", "page_minutes", "acknowledge_minutes",
-    "first_update_minutes", "update_cadence_minutes", "status_page_minutes",
-)
+TARGET_KEYS = policy_mod.TARGET_KEYS
 
 
 def _time(value, where) -> datetime:
@@ -43,22 +40,32 @@ def _load(scenario):
     for key in ("id", "title", "started_at", "team"):
         if not scenario.get(key):
             raise InputError(f"drill scenario needs '{key}'")
+    for key in ("id", "title", "team", "description"):
+        if not isinstance(scenario.get(key, ""), str):
+            raise InputError(f"drill scenario: '{key}' must be text")
+    if not isinstance(scenario.get("roles", {}), dict):
+        raise InputError("drill scenario: 'roles' must be an object of role -> person")
     start = _time(scenario["started_at"], "started_at")
     injects, actions = [], []
     for index, inject in enumerate(scenario.get("injects") or []):
         where = f"injects[{index}]"
-        if not isinstance(inject, dict) or not inject.get("text"):
+        if not isinstance(inject, dict) or not inject.get("text") or not isinstance(inject["text"], str):
             raise InputError(f"{where} needs 'text'")
+        if not isinstance(inject.get("facts") or {}, dict):
+            raise InputError(f"{where}: 'facts' must be an object")
         injects.append({**inject, "_at": _time(inject.get("at"), where)})
     for index, action in enumerate(scenario.get("actions") or []):
         where = f"actions[{index}]"
         if not isinstance(action, dict) or action.get("type") not in ACTION_TYPES:
             raise InputError(f"{where}: 'type' must be one of {', '.join(ACTION_TYPES)}")
+        for key in ("actor", "note"):
+            if not isinstance(action.get(key) or "", str):
+                raise InputError(f"{where}: '{key}' must be text")
         if action["type"] == "declare_severity" and action.get("severity") not in SEVERITIES:
             raise InputError(f"{where}: declare_severity needs 'severity' P1-P4")
         if action["type"] == "readiness_check" and action.get("result") not in ("pass", "fail"):
             raise InputError(f"{where}: readiness_check needs 'result' pass or fail")
-        if action["type"] == "page_sent" and not action.get("team"):
+        if action["type"] == "page_sent" and not (isinstance(action.get("team"), str) and action["team"]):
             raise InputError(f"{where}: page_sent needs 'team'")
         actions.append({**action, "_at": _time(action.get("at"), where)})
     if not injects:
@@ -113,6 +120,12 @@ def run(scenario, policy, criteria) -> dict:
     team = scenario["team"]
     if team not in policy["teams"]:
         raise InputError(f"scenario team '{team}' is not in the paging policy")
+    for index, inject in enumerate(injects):
+        # A wrong value must not hide behind a later inject that overwrites it.
+        try:
+            severity_mod.normalize_facts(criteria, inject.get("facts"))
+        except InputError as exc:
+            raise InputError(f"inject at {inject['at']}: {exc}") from exc
 
     def minute(moment):
         return as_minutes(moment - start)

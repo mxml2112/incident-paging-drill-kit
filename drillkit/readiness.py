@@ -69,7 +69,8 @@ def check(record, policy=None) -> dict:
     """Return {'ready': bool, 'findings': [Finding, ...], ...} for a record."""
     findings: list[Finding] = []
     severity = record.get("declared_severity")
-    if severity not in SEVERITIES:
+    if not isinstance(severity, str) or severity not in SEVERITIES:
+        severity = severity if isinstance(severity, str) else (None if severity is None else str(severity))
         findings.append(Finding(
             "severity-missing", "error",
             "No severity has been declared for this record." if not severity

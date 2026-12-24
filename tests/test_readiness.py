@@ -34,6 +34,12 @@ class Ready(unittest.TestCase):
 
 
 class Findings(unittest.TestCase):
+    def test_severity_of_the_wrong_type_is_a_finding_not_a_crash(self):
+        result = check(declared_severity=["P1"])
+        self.assertFalse(result["ready"])
+        self.assertIn("severity-missing", codes(result))
+        self.assertIsNone(result["severity"])
+
     def test_missing_field_for_each_required_p1_field(self):
         for field in readiness.REQUIRED_FIELDS["P1"]:
             with self.subTest(field=field):

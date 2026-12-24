@@ -280,6 +280,25 @@ class UnusableScenarios(unittest.TestCase):
     def test_declaration_without_a_valid_severity(self):
         self.assert_rejected(lambda s: s["actions"][0].update(severity="SEV1"))
 
+    def test_wrong_fact_value_is_rejected_even_when_a_later_inject_overwrites_it(self):
+        def damage(scenario):
+            scenario["injects"][0]["facts"] = {"impact": "catastrophic"}
+            scenario["injects"].append({"at": scenario["injects"][-1]["at"], "text": "Correction.",
+                                        "facts": {"impact": "unavailable"}})
+        self.assert_rejected(damage)
+
+    def test_fields_of_the_wrong_type(self):
+        cases = {
+            "facts as a list": lambda s: s["injects"][0].update(facts=[1]),
+            "roles as a list": lambda s: s.update(roles=["Velma D."]),
+            "title as a number": lambda s: s.update(title=5),
+            "note as a number": lambda s: s["actions"][0].update(note=5),
+            "actor as a number": lambda s: s["actions"][0].update(actor=5),
+        }
+        for name, damage in cases.items():
+            with self.subTest(name=name):
+                self.assert_rejected(damage)
+
     def test_fact_outside_the_criteria(self):
         self.assert_rejected(lambda s: s["injects"][0]["facts"].update(impact="catastrophic"))
 
