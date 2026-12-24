@@ -264,7 +264,11 @@ tools/               regenerate_examples.py
   library on every platform. A daylight saving change is a manual edit to the
   policy.
 - Schedules are one repeating week. Overrides, holidays and swaps are not
-  modelled.
+  modelled. Business hours must start and end on the same day; a support desk
+  whose day crosses midnight in the policy's offset has to pick another offset.
+- The classifier tries every combination of the unknown facts that the rules
+  read. That is instant for the handful of facts in the example and grows
+  quickly with more: criteria with dozens of facts would need a smarter search.
 - The linter checks who is reachable at each instant, not sequences. Where
   primary and secondary swap at a handover, a chain that starts just before
   the boundary can reach the same person twice in a row; the simulator shows
