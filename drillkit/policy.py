@@ -18,6 +18,10 @@ from .common import SEVERITIES, Finding, InputError, as_minutes, fmt_time
 
 DAYS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
 DAY_NAMES = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+TARGET_KEYS = (
+    "declare_minutes", "page_minutes", "acknowledge_minutes",
+    "first_update_minutes", "update_cadence_minutes", "status_page_minutes",
+)
 DAY = 1440
 WEEK = 7 * DAY
 _OFFSET = re.compile(r"^([+-])(\d{2}):(\d{2})$")
@@ -33,6 +37,8 @@ def _offset_minutes(text) -> int:
     if not match:
         raise InputError(f"utc_offset must look like '+00:00' or '-05:00', got {text!r}")
     minutes = int(match.group(2)) * 60 + int(match.group(3))
+    if int(match.group(3)) > 59 or minutes > 14 * 60:
+        raise InputError(f"utc_offset {text!r} is not a real offset (they run from -12:00 to +14:00)")
     return -minutes if match.group(1) == "-" else minutes
 
 
@@ -65,8 +71,11 @@ def validate(policy) -> None:
     if not isinstance(hours, dict):
         raise InputError("paging policy needs 'business_hours'")
     _days(hours, "business_hours")
-    _clock(hours.get("start"))
-    _clock(hours.get("end"), allow_24=True)
+    if _clock(hours.get("start")) >= _clock(hours.get("end"), allow_24=True):
+        raise InputError(
+            "business_hours: 'end' must be later than 'start' on the same day "
+            "(hours that cross midnight are not supported)"
+        )
     _offset_of(hours)
     if not isinstance(policy.get("severity_rules"), dict):
         raise InputError("paging policy needs 'severity_rules'")
@@ -75,6 +84,19 @@ def validate(policy) -> None:
             raise InputError(f"severity_rules.{severity}: expected P1-P4 with action page, notify or none")
         if rule.get("when", "always") not in ("always", "business_hours"):
             raise InputError(f"severity_rules.{severity}.when must be 'always' or 'business_hours'")
+        if rule.get("otherwise", "notify") not in ("notify", "none"):
+            raise InputError(f"severity_rules.{severity}.otherwise must be 'notify' or 'none'")
+    targets = policy.get("targets", {})
+    if not isinstance(targets, dict):
+        raise InputError("'targets' must be an object keyed by severity")
+    for severity, wanted in targets.items():
+        if severity not in SEVERITIES or not isinstance(wanted, dict):
+            raise InputError(f"targets.{severity}: expected P1-P4 with an object of targets in minutes")
+        for name, minutes in wanted.items():
+            if name not in TARGET_KEYS:
+                raise InputError(f"targets.{severity}.{name} is not a target (known: {', '.join(TARGET_KEYS)})")
+            if isinstance(minutes, bool) or not isinstance(minutes, (int, float)) or minutes <= 0:
+                raise InputError(f"targets.{severity}.{name} must be a positive number of minutes, got {minutes!r}")
     for key, team in policy["teams"].items():
         if not isinstance(team, dict) or not isinstance(team.get("rotations"), dict):
             raise InputError(f"team '{key}' needs a 'rotations' object")
@@ -93,7 +115,7 @@ def validate(policy) -> None:
                 _clock(shift.get("end"), allow_24=True)
         for step in team["escalation"]:
             timeout = step.get("ack_timeout_minutes") if isinstance(step, dict) else None
-            if not isinstance(timeout, (int, float)) or timeout <= 0 or not step.get("step"):
+            if isinstance(timeout, bool) or not isinstance(timeout, (int, float)) or timeout <= 0 or not step.get("step"):
                 raise InputError(f"team '{key}': every escalation step needs 'step' and a positive 'ack_timeout_minutes'")
             if not step.get("rotation") and not step.get("person"):
                 raise InputError(f"team '{key}' step '{step['step']}' needs a 'rotation' or a 'person'")

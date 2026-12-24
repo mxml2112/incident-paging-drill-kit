@@ -270,6 +270,16 @@ class Lint(unittest.TestCase):
             "bad day": lambda p: p["teams"]["core"]["rotations"]["primary"]["shifts"][0].update(days=["monday"]),
             "no timeout": lambda p: p["teams"]["core"]["escalation"][0].pop("ack_timeout_minutes"),
             "no rules": lambda p: p.pop("severity_rules"),
+            "offset that does not exist": lambda p: p["teams"]["core"]["rotations"]["primary"].update(utc_offset="+99:99"),
+            "business hours across midnight": lambda p: p["business_hours"].update(start="22:00", end="06:00"),
+            "business hours of zero length": lambda p: p["business_hours"].update(start="08:00", end="08:00"),
+            "unknown fallback": lambda p: p["severity_rules"]["P2"].update(otherwise="banana"),
+            "targets not an object": lambda p: p.update(targets=[]),
+            "target as text": lambda p: p["targets"]["P1"].update(page_minutes="15"),
+            "target of zero": lambda p: p["targets"]["P1"].update(page_minutes=0),
+            "misspelt target": lambda p: p["targets"]["P1"].update(page_minute=15),
+            "targets for a level that does not exist": lambda p: p["targets"].update(P5={}),
+            "timeout as a boolean": lambda p: p["teams"]["core"]["escalation"][0].update(ack_timeout_minutes=True),
         }
         for name, damage in cases.items():
             with self.subTest(name=name):
@@ -277,6 +287,13 @@ class Lint(unittest.TestCase):
                 damage(rules)
                 with self.assertRaises(InputError):
                     policy.lint(rules)
+                with self.assertRaises(InputError):
+                    policy.simulate(rules, "P2", "core", at("2026-03-14T21:40:00+00:00"))
+
+    def test_a_policy_without_targets_is_still_valid(self):
+        rules = mini_policy()
+        rules.pop("targets")
+        self.assertEqual(policy.lint(rules), [])
 
 
 if __name__ == "__main__":
